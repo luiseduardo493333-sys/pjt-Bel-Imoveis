@@ -240,6 +240,20 @@ nav a:hover{
 
 }
 
+/* Vídeo da seção Sobre — precisa ser responsivo igual a .imagem img,
+   senão ele renderiza no tamanho nativo do arquivo e estoura o grid */
+.video-sobre{
+    width:100%;
+}
+
+.video-sobre video{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
 .destaques{
 
     display:flex;
