@@ -639,3 +639,369 @@ nav ul li{
 }
 
 }
+
+/* ===========================
+   RESPONSIVIDADE EXTRA
+=========================== */
+
+/* Tablets */
+@media(max-width:992px){
+
+    .container{
+        width:92%;
+    }
+
+    header{
+        padding:15px 5%;
+    }
+
+    .logo h1{
+        font-size:28px;
+    }
+
+    .logo p{
+        font-size:12px;
+    }
+
+    nav ul{
+        gap:10px;
+    }
+
+    nav ul li{
+        margin-left:15px;
+    }
+
+    .banner{
+        min-height:100vh;
+        padding:120px 20px 40px;
+    }
+
+    .banner-texto{
+        width:95%;
+    }
+
+    .banner-texto h2{
+        font-size:45px;
+    }
+
+    .banner-texto p{
+        font-size:19px;
+    }
+
+    #sobre,
+    #servicos,
+    #galeria,
+    #contato{
+        padding:70px 0;
+    }
+
+    .sobre-grid{
+        gap:40px;
+    }
+
+    .texto h2,
+    #servicos h2,
+    #galeria h2,
+    #contato h2{
+        font-size:36px;
+    }
+
+}
+
+
+/* Celulares */
+@media(max-width:600px){
+
+    body{
+        overflow-x:hidden;
+    }
+
+
+    /* HEADER */
+
+    header{
+        position:relative;
+        flex-direction:column;
+        text-align:center;
+        padding:20px;
+    }
+
+    .logo h1{
+        font-size:26px;
+    }
+
+
+    nav ul{
+        flex-direction:column;
+        width:100%;
+        margin-top:20px;
+    }
+
+
+    nav ul li{
+        margin:8px 0;
+    }
+
+
+    nav a{
+        font-size:16px;
+    }
+
+
+    /* BANNER */
+
+    .banner{
+
+        height:auto;
+        min-height:100vh;
+        padding:100px 15px 50px;
+
+    }
+
+
+    .banner-texto h2{
+
+        font-size:30px;
+        line-height:1.2;
+
+    }
+
+
+    .banner-texto p{
+
+        font-size:16px;
+        line-height:1.5;
+
+    }
+
+
+    .botoes{
+
+        width:100%;
+        gap:15px;
+
+    }
+
+
+    .btn,
+    .btn2{
+
+        padding:15px;
+        font-size:15px;
+
+    }
+
+
+    /* SOBRE */
+
+    #sobre{
+
+        padding:60px 0;
+
+    }
+
+
+    .texto h2,
+    #servicos h2,
+    #galeria h2,
+    #contato h2{
+
+        font-size:30px;
+
+    }
+
+
+    .texto p{
+
+        font-size:16px;
+
+    }
+
+
+    .destaques{
+
+        gap:15px;
+
+    }
+
+
+    .destaques div{
+
+        padding:20px;
+
+    }
+
+
+    .destaques h3{
+
+        font-size:26px;
+
+    }
+
+
+    /* SERVIÇOS */
+
+    .card{
+
+        padding:25px;
+
+    }
+
+
+    .card i{
+
+        font-size:45px;
+
+    }
+
+
+    .card h3{
+
+        font-size:21px;
+
+    }
+
+
+    /* GALERIA */
+
+    .galeria{
+
+        grid-template-columns:1fr;
+        gap:20px;
+
+    }
+
+
+    .item img{
+
+        height:220px;
+
+    }
+
+
+    /* ATENDIMENTO */
+
+
+    .atendimento{
+
+        padding:60px 20px;
+
+    }
+
+
+    .atendimento h2{
+
+        font-size:30px;
+
+    }
+
+
+    .atendimento p{
+
+        font-size:17px;
+
+    }
+
+
+    .cidades span{
+
+        width:100%;
+        text-align:center;
+
+    }
+
+
+
+    /* CONTATO */
+
+
+    .dados{
+
+        padding:25px;
+
+    }
+
+
+    .dados h3{
+
+        font-size:25px;
+
+    }
+
+
+    .dados p{
+
+        font-size:16px;
+
+    }
+
+
+    input,
+    textarea{
+
+        font-size:15px;
+        padding:15px;
+
+    }
+
+
+    button{
+
+        padding:15px;
+
+    }
+
+
+
+    /* WHATSAPP */
+
+
+    .whatsapp{
+
+        right:20px;
+        bottom:20px;
+
+        width:55px;
+        height:55px;
+
+        font-size:25px;
+
+    }
+
+
+}
+
+
+/* Celulares muito pequenos */
+
+@media(max-width:360px){
+
+    .banner-texto h2{
+
+        font-size:26px;
+
+    }
+
+
+    .banner-texto p{
+
+        font-size:14px;
+
+    }
+
+
+    .logo h1{
+
+        font-size:22px;
+
+    }
+
+
+    .btn,
+    .btn2{
+
+        font-size:14px;
+
+    }
+
+}
