@@ -11,12 +11,19 @@
 
 html{
     scroll-behavior:smooth;
+    overflow-x:hidden;
 }
 
 body{
     background:#f5f5f5;
     color:#222;
     overflow-x:hidden;
+}
+
+img{
+    max-width:100%;
+    height:auto;
+    display:block;
 }
 
 .container{
@@ -79,8 +86,10 @@ nav a:hover{
 =========================== */
 .banner{
 
+    position:relative; /* FIX: necessário para .video-banner e .overlay se posicionarem corretamente */
     width:100%;
     height:100vh;
+    overflow:hidden;
 
     background:
     linear-gradient(
@@ -103,6 +112,8 @@ nav a:hover{
 
 .video-banner{
     position:absolute;
+    top:0;
+    left:0;
     width:100%;
     height:100%;
     object-fit:cover;
@@ -110,6 +121,8 @@ nav a:hover{
 
 .overlay{
     position:absolute;
+    top:0;
+    left:0;
     width:100%;
     height:100%;
     background:rgba(0,0,0,.55);
@@ -471,6 +484,7 @@ form{
 
 input,
 textarea{
+    width:100%;
     padding:18px;
     border:none;
     border-radius:10px;
@@ -552,99 +566,13 @@ footer hr{
     transform:scale(1.1);
 }
 
-/* ===========================
+/* ===========================================================
    RESPONSIVO
-=========================== */
+   (todos os breakpoints consolidados, do maior para o menor,
+   para evitar conflito entre blocos duplicados)
+=========================================================== */
 
-@media(max-width:992px){
-
-header{
-    flex-direction:column;
-    padding:20px;
-}
-
-nav ul{
-    flex-wrap:wrap;
-    justify-content:center;
-    margin-top:20px;
-}
-
-nav ul li{
-    margin:10px;
-}
-
-.banner-texto h2{
-    font-size:42px;
-}
-
-.banner-texto p{
-    font-size:18px;
-}
-
-.sobre-grid{
-    grid-template-columns:1fr;
-}
-
-.contato-grid{
-    grid-template-columns:1fr;
-}
-
-.destaques{
-    flex-direction:column;
-}
-
-}
-
-@media(max-width:768px){
-
-.banner{
-    height:80vh;
-}
-
-.banner-texto h2{
-    font-size:34px;
-}
-
-.banner-texto p{
-    font-size:16px;
-}
-
-.botoes{
-    flex-direction:column;
-}
-
-.btn,
-.btn2{
-    width:100%;
-    text-align:center;
-}
-
-.cards{
-    grid-template-columns:1fr;
-}
-
-.galeria{
-    grid-template-columns:1fr;
-}
-
-.cidades{
-    flex-direction:column;
-    align-items:center;
-}
-
-.whatsapp{
-    width:60px;
-    height:60px;
-    font-size:30px;
-}
-
-}
-
-/* ===========================
-   RESPONSIVIDADE EXTRA
-=========================== */
-
-/* Tablets */
+/* ---- Tablets (até 992px) ---- */
 @media(max-width:992px){
 
     .container{
@@ -652,7 +580,8 @@ nav ul li{
     }
 
     header{
-        padding:15px 5%;
+        flex-direction:column;
+        padding:20px;
     }
 
     .logo h1{
@@ -664,14 +593,18 @@ nav ul li{
     }
 
     nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        margin-top:20px;
         gap:10px;
     }
 
     nav ul li{
-        margin-left:15px;
+        margin:10px;
     }
 
     .banner{
+        height:auto;
         min-height:100vh;
         padding:120px 20px 40px;
     }
@@ -696,6 +629,7 @@ nav ul li{
     }
 
     .sobre-grid{
+        grid-template-columns:1fr;
         gap:40px;
     }
 
@@ -706,19 +640,66 @@ nav ul li{
         font-size:36px;
     }
 
-}
-
-
-/* Celulares */
-@media(max-width:600px){
-
-    body{
-        overflow-x:hidden;
+    .contato-grid{
+        grid-template-columns:1fr;
     }
 
+    .destaques{
+        flex-direction:column;
+    }
+
+}
+
+/* ---- Celulares grandes (até 768px) ---- */
+@media(max-width:768px){
+
+    .banner{
+        min-height:90vh;
+    }
+
+    .banner-texto h2{
+        font-size:34px;
+    }
+
+    .banner-texto p{
+        font-size:16px;
+    }
+
+    .botoes{
+        flex-direction:column;
+    }
+
+    .btn,
+    .btn2{
+        width:100%;
+        text-align:center;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .galeria{
+        grid-template-columns:1fr;
+    }
+
+    .cidades{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .whatsapp{
+        width:60px;
+        height:60px;
+        font-size:30px;
+    }
+
+}
+
+/* ---- Celulares (até 600px) ---- */
+@media(max-width:600px){
 
     /* HEADER */
-
     header{
         position:relative;
         flex-direction:column;
@@ -730,278 +711,169 @@ nav ul li{
         font-size:26px;
     }
 
-
     nav ul{
         flex-direction:column;
         width:100%;
         margin-top:20px;
     }
 
-
     nav ul li{
         margin:8px 0;
     }
-
 
     nav a{
         font-size:16px;
     }
 
-
     /* BANNER */
-
     .banner{
-
         height:auto;
         min-height:100vh;
         padding:100px 15px 50px;
-
     }
-
 
     .banner-texto h2{
-
         font-size:30px;
         line-height:1.2;
-
     }
-
 
     .banner-texto p{
-
         font-size:16px;
         line-height:1.5;
-
     }
-
 
     .botoes{
-
         width:100%;
         gap:15px;
-
     }
-
 
     .btn,
     .btn2{
-
         padding:15px;
         font-size:15px;
-
     }
-
 
     /* SOBRE */
-
     #sobre{
-
         padding:60px 0;
-
     }
-
 
     .texto h2,
     #servicos h2,
     #galeria h2,
     #contato h2{
-
         font-size:30px;
-
     }
-
 
     .texto p{
-
         font-size:16px;
-
     }
-
 
     .destaques{
-
         gap:15px;
-
     }
-
 
     .destaques div{
-
         padding:20px;
-
     }
-
 
     .destaques h3{
-
         font-size:26px;
-
     }
-
 
     /* SERVIÇOS */
-
     .card{
-
         padding:25px;
-
     }
-
 
     .card i{
-
         font-size:45px;
-
     }
-
 
     .card h3{
-
         font-size:21px;
-
     }
-
 
     /* GALERIA */
-
     .galeria{
-
         grid-template-columns:1fr;
         gap:20px;
-
     }
-
 
     .item img{
-
         height:220px;
-
     }
-
 
     /* ATENDIMENTO */
-
-
     .atendimento{
-
         padding:60px 20px;
-
     }
-
 
     .atendimento h2{
-
         font-size:30px;
-
     }
-
 
     .atendimento p{
-
         font-size:17px;
-
     }
-
 
     .cidades span{
-
         width:100%;
         text-align:center;
-
     }
-
-
 
     /* CONTATO */
-
-
     .dados{
-
         padding:25px;
-
     }
-
 
     .dados h3{
-
         font-size:25px;
-
     }
-
 
     .dados p{
-
         font-size:16px;
-
     }
-
 
     input,
     textarea{
-
         font-size:15px;
         padding:15px;
-
     }
-
 
     button{
-
         padding:15px;
-
     }
-
-
 
     /* WHATSAPP */
-
-
     .whatsapp{
-
         right:20px;
         bottom:20px;
-
         width:55px;
         height:55px;
-
         font-size:25px;
-
     }
-
 
 }
 
-
-/* Celulares muito pequenos */
-
+/* ---- Celulares muito pequenos (até 360px) ---- */
 @media(max-width:360px){
 
     .banner-texto h2{
-
         font-size:26px;
-
     }
-
 
     .banner-texto p{
-
         font-size:14px;
-
     }
-
 
     .logo h1{
-
         font-size:22px;
-
     }
-
 
     .btn,
     .btn2{
-
         font-size:14px;
-
     }
 
 }
